@@ -1,46 +1,22 @@
 # Wa-OpenAI
 
-***WhatsApp OpenAI ChatGPT Create with NodeJS Using Library [Baileys](https://github.com/adiwajshing/Baileys)***
+A legacy Node.js prototype that replies to commands in WhatsApp using the third-party Baileys client and the OpenAI API. It is a fork of [rizkiagungid/Wa-OpenAI](https://github.com/rizkiagungid/Wa-OpenAI), based on [Sansekai/Wa-OpenAI](https://github.com/Sansekai/Wa-OpenAI). Original copyright: M Yusril (2022). See [LICENSE](LICENSE).
 
-## BACA DULU
-Terdapat 2 fitur yaitu ```ChatGPT(text)``` dan ```DALL-E(Text To Image).```<br>Untuk commandnya menggunakan ```/ai``` dan ```/img```
+## How it is organized
 
-## Get & Change OpenAI ApiKey
-- Silakan buat apikeynya terlebih dahulu [Disini](https://beta.openai.com/account/api-keys)
-- Ganti ApiKey OpenAI pada file [key.json](https://github.com/Sansekai/Wa-OpenAI/blob/844f41c362250bed10857443c013cbb454807e87/key.json#L2)
+- `index.js` starts the Baileys connection and dispatches messages.
+- `rasx.js` implements the text (`/ai`) and image (`/img`) handlers.
+- `package.json` and `package-lock.json` describe the original Node.js dependencies.
 
-## Install
-**Install on RDP/Windows ✅**
+## Inspect locally
 
-Install [NodeJS](https://nodejs.org/en/download/)
- dan [Git Bash](https://git-scm.com/downloads) terlebih dahulu
-```bash
-$ git clone https://github.com/Sansekai/Wa-OpenAI
-$ cd Wa-OpenAI
-$ npm install
-$ node index.js
-```
-**Install on Termux ✅**
+The repository does not pin a Node.js version. Use Node.js and npm in an isolated clone. Review dependency compatibility before installing or connecting an account.
 
-Silakan install manual ```node_modules``` terlebih dahulu, karena di termux saat install otomatis melalui ```npm install``` terjadi error.
-<br>Link ```node_modules```: [Klik Disini](https://drive.google.com/file/d/1rnoVkJin3J_zDkzxBDnzBBI1-OuKk10_/view?usp=drivesdk)
-```bash
-$ pkg install git nodejs -y
-$ git clone https://github.com/Sansekai/Wa-OpenAI
-$ cd Wa-OpenAI
-```
-Sesudah menginstall file node_modules, silahkan extract file ```node_modules.zip``` dan taruh di folder Wa-OpenAI.
-
-**Run**
-```bash
-$ node index.js
+```sh
+node --check index.js
+node --check rasx.js
 ```
 
-## Donate
-<a href="https://saweria.co/Sansekai" target="_blank"><img src="https://user-images.githubusercontent.com/26188697/180601310-e82c63e4-412b-4c36-b7b5-7ba713c80380.png" alt="Donate For Yusril" height="41" width="174"></a>
+The historical entry point is `npm start`. A live run would require a permitted WhatsApp test session and a private OpenAI API key. The old code expects a local key configuration and uses older SDK calls and model names; this is not a verified working integration today. Do not reuse checked-in session material, paste credentials into the repo, or share session files. Do not use this prototype for unsolicited messages. For production, use approved platform APIs and migrate the legacy OpenAI calls first.
 
-## License
-[MIT License](https://github.com/Sansekai/Wa-OpenAI/blob/main/LICENSE)
-
-Copyright (c) 2022 M Yusril
-
+There is no automated test command in this checkout. The syntax checks above do not contact either service.
